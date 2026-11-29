@@ -602,7 +602,11 @@ button.file:hover { background: var(--shade-hover); color: var(--bright); }
 .watch-row:hover { background: var(--shade); }
 .watch-id { color: var(--bright); }
 .watch-row code { color: var(--dim); overflow-wrap: anywhere; }
-.thread-facts { flex-shrink: 0; padding: 10px 20px; border-bottom: 1px solid var(--hairline); font-size: 12px; }
+/* A thread's facts never take its panel: past a third of the screen they scroll on their own, and
+   each schedule is one line (its whole text on hover), so the messages under them stay in reach. */
+.thread-facts { flex-shrink: 0; max-height: 33vh; overflow-y: auto; padding: 10px 20px; border-bottom: 1px solid var(--hairline); font-size: 12px; }
+.thread-facts .schedule { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.thread-facts .schedule-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-facts .fact { display: contents; }
 .copies { display: flex; flex-wrap: wrap; gap: 2px 12px; }
 .label-add.end { justify-content: flex-end; gap: 12px; }
